@@ -1,0 +1,525 @@
+:root {
+  --bg-deep: #070913;
+  --bg-card: #101528;
+  --bg-card-hover: #171f3a;
+  --border-subtle: rgba(138, 164, 255, 0.16);
+  --text-main: #eef2ff;
+  --text-muted: #94a3b8;
+  --accent: #7c5cff;
+  --accent-glow: rgba(124, 92, 255, 0.35);
+  --cyan: #38bdf8;
+  --gold: #fbbf24;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124, 92, 255, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.12), transparent 45%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Шапка */
+.app-header {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-badge {
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 8px 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.brand h1 {
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Кнопки */
+.btn {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--cyan);
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--accent), #5b3df5);
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.btn-accent:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.4rem;
+  display: grid;
+  place-items: center;
+}
+
+/* Контейнер */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 20px 60px;
+}
+
+/* Лента месяцев */
+.month-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 18px;
+  scrollbar-width: thin;
+}
+
+.month-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(16, 21, 40, 0.7);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.month-pill:hover {
+  color: var(--text-main);
+  border-color: var(--accent);
+}
+
+.month-pill.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* Заголовок месяца */
+.month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.month-title-wrap {
+  text-align: center;
+}
+
+.month-title-wrap h2 {
+  font-size: 1.4rem;
+}
+
+.era-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--cyan);
+}
+
+/* Сетка дней недели и календаря */
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.weekdays .weekend {
+  color: #f87171;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+.day-cell {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  position: relative;
+}
+
+.day-cell:hover {
+  transform: translateY(-3px);
+  background: var(--bg-card-hover);
+  border-color: var(--cyan);
+}
+
+.day-cell.empty {
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  cursor: default;
+  pointer-events: none;
+}
+
+.day-cell.today {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+}
+
+.day-cell.placeholder {
+  opacity: 0.55;
+}
+
+.day-num-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day-num {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.today-dot {
+  font-size: 0.7rem;
+  background: var(--gold);
+  color: #000;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.day-cell-title {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.day-cell-age {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Карточка дня */
+.day-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.day-nav-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.day-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.day-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.date-pill {
+  background: rgba(124, 92, 255, 0.2);
+  color: #c4b5fd;
+  border: 1px solid rgba(124, 92, 255, 0.4);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.age-pill {
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.day-title {
+  font-size: 1.95rem;
+  line-height: 1.25;
+  margin-bottom: 22px;
+  background: linear-gradient(90deg, #fff, #c7d2fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Медиа (гифка / картинка) */
+.day-media-box {
+  margin-bottom: 24px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #05070e;
+  text-align: center;
+}
+
+.day-media-box img {
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.day-media-box figcaption {
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Контентные блоки */
+.content-block {
+  margin-bottom: 22px;
+  padding: 20px;
+  border-radius: 14px;
+  background: rgba(7, 9, 19, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.content-block h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: var(--cyan);
+}
+
+.fact-block {
+  border-left: 4px solid var(--gold);
+}
+
+.fact-block h3 {
+  color: var(--gold);
+}
+
+.content-block p {
+  font-size: 1.04rem;
+  color: #e2e8f0;
+  white-space: pre-line;
+}
+
+.hint {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Кликабельные термины в тексте */
+.term-link {
+  color: #7dd3fc;
+  font-weight: 600;
+  border-bottom: 1px dashed #38bdf8;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 4px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.term-link:hover {
+  background: rgba(56, 189, 248, 0.2);
+  color: #fff;
+}
+
+/* Плашки терминов внизу */
+.terms-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.term-chip {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #bae6fd;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.term-chip:hover {
+  background: var(--cyan);
+  color: #070913;
+}
+
+/* Модальное окно термина */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 12, 0.78);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-card {
+  background: #131a33;
+  border: 1px solid var(--cyan);
+  border-radius: 18px;
+  max-width: 500px;
+  width: 100%;
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  animation: popIn 0.18s ease-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.94); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+.modal-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+
+.modal-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.modal-card p {
+  font-size: 1rem;
+  color: #cbd5e1;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .calendar-grid, .weekdays {
+    gap: 5px;
+  }
+  .day-cell {
+    min-height: 82px;
+    padding: 7px;
+  }
+  .day-cell-age {
+    display: none;
+  }
+  .day-card {
+    padding: 20px;
+  }
+  .day-title {
+    font-size: 1.45rem;
+  }
+}

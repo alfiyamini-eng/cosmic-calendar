@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Космический календарь 2027 — 13,8 млрд лет за 1 год</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars-bg"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-badge">2027</span>
+      <div>
+        <h1>Космический календарь</h1>
+        <p class="subtitle">13,8 млрд лет эволюции Вселенной • 1 день = 37,81 млн лет</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button id="btn-today" class="btn btn-accent" title="Перейти к сегодняшней дате">
+        ✦ Сегодня
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Навигация по месяцам -->
+    <nav class="month-nav" id="month-nav"></nav>
+
+    <!-- Представление 1: Сетка месяца -->
+    <section id="month-view" class="month-view">
+      <div class="month-header">
+        <button id="prev-month" class="btn btn-icon" aria-label="Предыдущий месяц">‹</button>
+        <div class="month-title-wrap">
+          <h2 id="current-month-name">Январь 2027</h2>
+          <span id="current-month-era" class="era-badge">Рождение Вселенной и первых галактик</span>
+        </div>
+        <button id="next-month" class="btn btn-icon" aria-label="Следующий месяц">›</button>
+      </div>
+
+      <div class="weekdays">
+        <div>Пн</div>
+        <div>Вт</div>
+        <div>Ср</div>
+        <div>Чт</div>
+        <div>Пт</div>
+        <div class="weekend">Сб</div>
+        <div class="weekend">Вс</div>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+
+    <!-- Представление 2: Подробная карточка выбранного дня -->
+    <section id="day-view" class="day-view hidden">
+      <div class="day-topbar">
+        <button id="btn-back-to-month" class="btn btn-secondary">
+          ← Вернуться к месяцу
+        </button>
+        <div class="day-nav-arrows">
+          <button id="btn-prev-day" class="btn btn-secondary">‹ Пред. день</button>
+          <button id="btn-next-day" class="btn btn-secondary">След. день ›</button>
+        </div>
+      </div>
+
+      <article class="day-card">
+        <div class="day-meta">
+          <span id="day-date-badge" class="date-pill">1 января 2027</span>
+          <span id="day-age-badge" class="age-pill">0 – 37,8 млн лет</span>
+        </div>
+
+        <h2 id="day-title" class="day-title">День первого света</h2>
+
+        <!-- Блок для картинки или гифки -->
+        <figure id="day-media-box" class="day-media-box hidden">
+          <img id="day-media-img" src="" alt="" loading="lazy" />
+          <figcaption id="day-media-caption"></figcaption>
+        </figure>
+
+        <div class="content-block chronicle-block">
+          <h3>📜 Хроника эпохи</h3>
+          <p id="day-chronicle"></p>
+        </div>
+
+        <div class="content-block fact-block">
+          <h3>🔭 Научный факт</h3>
+          <p id="day-fact"></p>
+        </div>
+
+              </article>
+    </section>
+  </main>
+
+  <!-- Всплывающее окно объяснения термина -->
+  <div id="term-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" aria-label="Закрыть">✕</button>
+      <div class="modal-label">Космический глоссарий</div>
+      <h3 id="modal-term-title">Термин</h3>
+      <p id="modal-term-desc">Описание термина</p>
+    </div>
+  </div>
+
+  <!-- Подключаем базу данных (инициализация) -->
+  <script>
+    window.COSMIC_DATA = {};
+  </script>
+  <!-- Файлы месяцев (по мере добавления подключаем здесь) -->
+  <script src="data/01-jan.js"></script>
+  <script src="data/02-feb.js"></script>
+  <script src="data/03-mar.js"></script>
+  <script src="data/04-apr.js"></script>
+  <script src="data/05-may.js"></script>
+  <script src="data/06-jun.js"></script>
+  <script src="data/07-jul.js"></script>
+  <script src="data/08-aug.js"></script>
+  <script src="data/09-sep.js"></script>
+  <script src="data/10-oct.js"></script>
+  <script src="data/11-nov.js"></script>
+  <script src="data/12-dec.js"></script>
+
+  <!-- Основная логика -->
+  <script src="app.js"></script>
+</body>
+</html>
